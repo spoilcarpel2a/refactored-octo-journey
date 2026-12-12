@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "dev.ironpath.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"CameraMixin",
+		"KeyboardInputMixin",
+		"PlayerModelMixin",
+		"PlayerRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

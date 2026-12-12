@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "ironpath:power_rack",
+    "ironpath:bench_press",
+    "ironpath:deadlift_platform",
+    "ironpath:power_tower",
+    "ironpath:dumbbell_rack",
+    "ironpath:cable_tower",
+    "ironpath:lat_machine",
+    "ironpath:competition_rack",
+    "ironpath:chalk_bowl",
+    "ironpath:plate_tree",
+    "ironpath:rubber_floor",
+    "ironpath:locker"
+  ]
+}

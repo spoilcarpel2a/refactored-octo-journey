@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "ironpath:medal_bronze"
+    },
+    "title": {
+      "translate": "advancement.ironpath.podium.title"
+    },
+    "description": {
+      "translate": "advancement.ironpath.podium.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "ironpath:first_set"
+}

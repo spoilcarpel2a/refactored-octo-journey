@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "ironpath:block/locker_side",
+    "front": "ironpath:block/locker_front",
+    "side": "ironpath:block/locker_side"
+  }
+}

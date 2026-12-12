@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "ironpath:power_rack"
+    },
+    "title": {
+      "translate": "advancement.ironpath.root.title"
+    },
+    "description": {
+      "translate": "advancement.ironpath.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/black_concrete.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

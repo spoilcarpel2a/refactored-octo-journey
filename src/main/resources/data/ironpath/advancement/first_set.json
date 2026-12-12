@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "ironpath:training_log"
+    },
+    "title": {
+      "translate": "advancement.ironpath.first_set.title"
+    },
+    "description": {
+      "translate": "advancement.ironpath.first_set.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "ironpath:root"
+}

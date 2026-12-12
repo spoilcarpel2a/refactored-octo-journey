@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "ironpath",
+	"version": "${version}",
+	"name": "Iron Path",
+	"description": "Start in a fully equipped gym, train eighteen realistic lifts, watch your physique grow and win the powerlifting world championship.",
+	"authors": ["Iron Path"],
+	"license": "MIT",
+	"icon": "assets/ironpath/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.ironpath.IronPath"],
+		"client": ["dev.ironpath.client.IronPathClient"]
+	},
+	"mixins": [
+		{ "config": "ironpath.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

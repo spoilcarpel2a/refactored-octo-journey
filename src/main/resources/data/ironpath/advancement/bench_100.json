@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "ironpath:bench_press"
+    },
+    "title": {
+      "translate": "advancement.ironpath.bench_100.title"
+    },
+    "description": {
+      "translate": "advancement.ironpath.bench_100.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "ironpath:first_set"
+}

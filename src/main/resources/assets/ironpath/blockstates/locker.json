@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ironpath:block/locker"
+    },
+    "facing=east": {
+      "model": "ironpath:block/locker",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ironpath:block/locker",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ironpath:block/locker",
+      "y": 270
+    }
+  }
+}

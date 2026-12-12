@@ -1,0 +1,133 @@
+{
+  "plate_clank": {
+    "subtitle": "Plates clank",
+    "sounds": [
+      "ironpath:plate_clank1",
+      "ironpath:plate_clank2"
+    ]
+  },
+  "plate_rattle": {
+    "subtitle": "Plates rattle",
+    "sounds": [
+      "ironpath:plate_rattle1",
+      "ironpath:plate_rattle2"
+    ]
+  },
+  "bar_rack": {
+    "subtitle": "Bar racked",
+    "sounds": [
+      "ironpath:bar_rack"
+    ]
+  },
+  "bar_unrack": {
+    "subtitle": "Bar unracked",
+    "sounds": [
+      "ironpath:bar_unrack"
+    ]
+  },
+  "bar_drop": {
+    "subtitle": "Barbell hits the floor",
+    "sounds": [
+      "ironpath:bar_drop"
+    ]
+  },
+  "grunt": {
+    "subtitle": "Lifter grunts",
+    "sounds": [
+      "ironpath:grunt1",
+      "ironpath:grunt2",
+      "ironpath:grunt3"
+    ]
+  },
+  "exhale": {
+    "subtitle": "Lifter exhales",
+    "sounds": [
+      "ironpath:exhale1",
+      "ironpath:exhale2"
+    ]
+  },
+  "fail": {
+    "subtitle": "Lifter fails a rep",
+    "sounds": [
+      "ironpath:fail"
+    ]
+  },
+  "chalk": {
+    "subtitle": "Hands chalked",
+    "sounds": [
+      "ironpath:chalk"
+    ]
+  },
+  "stack_clack": {
+    "subtitle": "Weight stack clacks",
+    "sounds": [
+      "ironpath:stack_clack"
+    ]
+  },
+  "crowd_cheer": {
+    "subtitle": "Crowd cheers",
+    "sounds": [
+      "ironpath:crowd_cheer"
+    ]
+  },
+  "crowd_aww": {
+    "subtitle": "Crowd groans",
+    "sounds": [
+      "ironpath:crowd_aww"
+    ]
+  },
+  "good_lift_bell": {
+    "subtitle": "White lights",
+    "sounds": [
+      "ironpath:good_lift_bell"
+    ]
+  },
+  "no_lift_buzzer": {
+    "subtitle": "Red lights",
+    "sounds": [
+      "ironpath:no_lift_buzzer"
+    ]
+  },
+  "cmd_squat": {
+    "subtitle": "Judge: Squat",
+    "sounds": [
+      "ironpath:cmd_squat"
+    ]
+  },
+  "cmd_start": {
+    "subtitle": "Judge: Start",
+    "sounds": [
+      "ironpath:cmd_start"
+    ]
+  },
+  "cmd_press": {
+    "subtitle": "Judge: Press",
+    "sounds": [
+      "ironpath:cmd_press"
+    ]
+  },
+  "cmd_rack": {
+    "subtitle": "Judge: Rack",
+    "sounds": [
+      "ironpath:cmd_rack"
+    ]
+  },
+  "cmd_down": {
+    "subtitle": "Judge: Down",
+    "sounds": [
+      "ironpath:cmd_down"
+    ]
+  },
+  "voice_good_lift": {
+    "subtitle": "Judge: Good lift",
+    "sounds": [
+      "ironpath:voice_good_lift"
+    ]
+  },
+  "voice_no_lift": {
+    "subtitle": "Judge: No lift",
+    "sounds": [
+      "ironpath:voice_no_lift"
+    ]
+  }
+}

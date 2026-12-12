@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "ironpath:deadlift_platform"
+    },
+    "title": {
+      "translate": "advancement.ironpath.deadlift_200.title"
+    },
+    "description": {
+      "translate": "advancement.ironpath.deadlift_200.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "ironpath:first_set"
+}
