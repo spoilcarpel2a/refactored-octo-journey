@@ -4,7 +4,9 @@ Template: ivory 16:9 spread split by a centre seam, thin olive top rules,
 heavy slab-serif headlines, serif body, letter-spaced monospace labels,
 monochrome photographs.
 """
+import json
 import pathlib
+import sys
 
 from PIL import Image, ImageOps
 from pptx import Presentation
@@ -17,7 +19,27 @@ from pptx.util import Emu, Inches, Pt
 HERE = pathlib.Path(__file__).parent
 IMG = HERE / "images"
 CACHE = HERE / "build"
-OUT = HERE / "Marina_Tsvetaeva.pptx"
+
+# Usage: build_deck.py [lang] [--keys]. English strings in this file are the
+# translation keys; i18n/<lang>.json maps them to the target language.
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+LANG = ARGS[0] if ARGS else "en"
+OUT = HERE / f"Marina_Tsvetaeva_{LANG}.pptx"
+T = {} if LANG == "en" else json.loads((HERE / "i18n" / f"{LANG}.json").read_text(encoding="utf-8"))
+SEEN, MISSING = [], []
+# translated text runs longer than English, so body type is set slightly smaller
+SCALE = {"en": 1.0, "ru": 0.95}.get(LANG, 0.93)
+
+
+def tr(s):
+    if s not in SEEN:
+        SEEN.append(s)
+    if s in T:
+        return T[s]
+    if LANG != "en" and any(c.isalpha() for c in s):
+        MISSING.append(s)
+    return s
+
 
 W, H = 13.333, 7.5
 IVORY = RGBColor(0xF8, 0xF1, 0xE7)
@@ -25,7 +47,9 @@ INK = RGBColor(0x19, 0x19, 0x14)
 SEAM = RGBColor(0xD8, 0xD1, 0xBE)
 OLIVE = RGBColor(0x8D, 0xAF, 0x49)
 MUTED = RGBColor(0x6B, 0x67, 0x5C)
-SLAB, SERIF, MONO = "Rockwell", "Georgia", "Courier New"
+# Rockwell has no Cyrillic; Bookman Old Style is the closest Office font that does
+SLAB = "Bookman Old Style" if LANG == "ru" else "Rockwell"
+SERIF, MONO = "Georgia", "Courier New"
 
 MARGIN = W * 0.04
 PAGE_W = W * 0.42
@@ -82,7 +106,7 @@ def text(slide, x, y, w, h, paras, anchor=MSO_ANCHOR.TOP):
 
 
 def label(t, **kw):
-    return {"t": t.upper(), "font": MONO, "size": 9.5, "spc": 160, "color": INK, **kw}
+    return {"t": tr(t).upper(), "font": MONO, "size": 9.5, "spc": 160, "color": INK, **kw}
 
 
 def photo(slide, name, x, y, w, h, focus=(0.5, 0.35)):
@@ -124,6 +148,9 @@ def heading(slide, side, kicker, title_lines, size=32):
     """Kicker + stacked slab heading. Returns the y where body text can start."""
     x = PAGE_X[side]
     text(slide, x, 0.86, PAGE_W, 0.22, [label(kicker)])
+    # a heading is one key, its lines joined with "|"
+    title_lines = tr("|".join(title_lines)).split("|")
+    size = max(20, min(size, int(size * 16 / max(len(ln) for ln in title_lines))))
     lh = size * 1.02 / 72
     text(slide, x, 1.2, PAGE_W, lh * len(title_lines),
          [{"t": ln.upper(), "font": SLAB, "size": size, "bold": True, "line": 0.92} for ln in title_lines])
@@ -131,24 +158,31 @@ def heading(slide, side, kicker, title_lines, size=32):
 
 
 def body(slide, side, y, paras, size=14, h=None):
-    styled = [{"size": size, "line": 1.28, "after": 9, **(p if isinstance(p, dict) else {"t": p})} for p in paras]
+    styled = []
+    for p in paras:
+        p = dict(p) if isinstance(p, dict) else {"t": p}
+        p["t"] = tr(p["t"])
+        styled.append({"size": size * SCALE, "line": 1.28, "after": 9, **p})
     return text(slide, PAGE_X[side], y, PAGE_W, h or (6.7 - y), styled)
 
 
 def rows(slide, side, y, items, key_w=0.8, size=13, after=8):
     """Hanging list: monospace key, serif text."""
     paras = []
+    size *= SCALE
     for key, value in items:
         paras.append({"hang": key_w, "size": size, "line": 1.22, "after": after,
-                      "runs": [(key + "\t", {"font": MONO, "bold": True, "size": size - 1.5}), (value, {})]})
+                      "runs": [(tr(key) + "\t", {"font": MONO, "bold": True, "size": size - 1.5}),
+                               (tr(value), {})]})
     return text(slide, PAGE_X[side], y, PAGE_W, 6.7 - y, paras)
 
 
 def quote(slide, side, y, ru, en, source):
     paras = [{"t": ln, "italic": True, "size": 17, "line": 1.25} for ln in ru]
     paras[-1]["after"] = 12
-    paras += [{"t": ln, "size": 13, "line": 1.25, "color": MUTED} for ln in en]
-    paras[-1]["after"] = 12
+    if LANG != "ru":  # the original needs no gloss in Russian
+        paras += [{"t": tr(ln), "size": 13 * SCALE, "line": 1.25, "color": MUTED} for ln in en]
+        paras[-1]["after"] = 12
     paras.append(label(source, size=8.5, color=MUTED))
     line(slide, PAGE_X[side], y, PAGE_X[side] + 0.9, y, OLIVE, 0.75)
     return text(slide, PAGE_X[side], y + 0.22, PAGE_W, 3, paras)
@@ -174,12 +208,13 @@ text(s, MARGIN, H * 0.795, PAGE_W, 1.3, [
     label("Moscow · Prague · Paris · Yelabuga")])
 text(s, PAGE_X["R"], H * 0.125, PAGE_W, 0.22, [label("The life and work of a Russian poet")])
 text(s, PAGE_X["R"], H * 0.165, PAGE_W, 1.1,
-     [{"t": "TSVETAEVA", "font": SLAB, "size": 54, "bold": True, "align": PP_ALIGN.CENTER}])
+     [{"t": tr("TSVETAEVA"), "font": SLAB, "size": min(54, 54 * 9 // len(tr("TSVETAEVA"))), "bold": True,
+       "align": PP_ALIGN.CENTER}])
 photo(s, "cover_1925.jpg", PAGE_X["R"], H * 0.39, PAGE_W, H * 0.54, focus=(0.5, 0.5))
 
 # 02 — contents ----------------------------------------------------------------
 s = spread()
-text(s, MARGIN, 0.86, PAGE_W, 0.8, [{"t": "Contents", "font": SLAB, "size": 32, "bold": True}])
+text(s, MARGIN, 0.86, PAGE_W, 0.8, [{"t": tr("Contents"), "font": SLAB, "size": 32, "bold": True}])
 body(s, "L", 1.95, [
     "The first half is a biography told in seven stations, from the house in Tryokhprudny "
     "Lane to the last ten days in Yelabuga.",
@@ -584,4 +619,11 @@ footer(s, "L")
 footer(s, "R", " ")
 
 prs.save(OUT)
-print("saved", OUT, "slides:", len(prs.slides))
+print("saved", OUT.name, "slides:", len(prs.slides))
+if "--keys" in sys.argv:
+    keys = {k: k for k in SEEN if any(c.isalpha() for c in k)}
+    (HERE / "i18n").mkdir(exist_ok=True)
+    (HERE / "i18n" / "en.json").write_text(json.dumps(keys, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("keys:", len(keys))
+for s in MISSING:
+    print("UNTRANSLATED:", s[:70])
